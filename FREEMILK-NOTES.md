@@ -190,6 +190,40 @@ CI pada `ba533d4` (11:31 UTC) mencetak:
 - **`npm run build`:** berhasil (build pipeline FreeMilk).
 - **Skor:** tidak tersentuh — perubahan hanya CSS, string placeholder, dan formatter tampilan.
 
+---
+
+## Entri 6 — v7.14.4: tiga bug tampilan tema gelap
+
+- **Tanggal/jam:** `[TTTT-MM-DD HH:MM — diisi manual]`
+- **Cara ditemukan:** verifikasi live v7.14.3 pada viewport ponsel, tema terang lalu tema gelap.
+
+### Bug 1 — teks tak terbaca di tema gelap (paling serius)
+
+Kata **"Rug"** pada wordmark hampir hilang di latar navy, dan **nama token** di atas gauge (`dogwifhat`, `Dog wif hat`) juga gelap di atas gelap. Penyebabnya bukan CSS aplikasi: `src/index.css` (sisa template Vite) menulis `h1, h2 { color: var(--text-h) }`, dan `--text-h` hanya berubah mengikuti preferensi OS (`prefers-color-scheme`), bukan mengikuti tombol tema aplikasi. Jadi dengan OS terang + aplikasi gelap, judul tetap hampir hitam.
+
+**Perbaikan:** `.hero h1` dan `.result-head h2` kini memakai `var(--text)` milik aplikasi (mengikuti tombol tema).
+
+### Bug 2 — header kartu pemeriksaan berantakan
+
+Pada kartu panjang (`Sellable (Honeypot Check)`, `Token Metadata`, `Token-2022 Extensions`) label `extra check` terlempar ke baris sendiri dan rata kanan; pada `Freeze Authority` yang terlempar `20/20 pts`. Di kartu `Dev Bundle / Coordinated Wallets` lebih parah: badge `N/A` di kiri atas, judul dua baris **di tengah**, lalu `extra check` di kanan — beda sendiri dari semua kartu lain.
+
+**Perbaikan:** `.check-top` jadi grid tiga kolom (badge · judul · poin) dengan perataan kiri, bukan flex yang membungkus. Sekarang posisi ketiganya selalu sama, dan judul panjang membungkus di dalam kolomnya sendiri.
+
+### Bug 3 — nilai tile tidak sejajar
+
+Label dua baris (`Liquidity (total DEX)`, `Liquidity / Market Cap`) membuat angka di sebelahnya duduk di ketinggian berbeda dari pasangannya.
+
+**Perbaikan:** `.stats { grid-auto-rows: 1fr }` + area label dua baris tetap (`.stat > span:first-child { min-height: 2.2em }`).
+
+### Hasil verifikasi live v7.14.3 (sebelum perbaikan ini)
+
+Terkonfirmasi dari browser: footer `v7.14.3`, placeholder `Example: DezXAZ8z7Pn…` utuh, favicon perisai baru tersaji dari `/rugradar/favicon.png`, teks penjelasan **rata kiri**, dan `$22.8 K` / `primary pair: $22.8 K` **tidak pecah** di baris sendiri. Tidak ada error konsol.
+
+### Yang sengaja tidak diubah
+
+- **Palet warna.** Hijau/kuning/merah adalah sinyal semantik verdict; menggantinya akan melemahkan artinya. Kontras badge sudah AA sejak v7.13 (M16).
+- **Tombol CTA tema gelap** tampil lavender dengan teks gelap (aksen terang di tema gelap). Kontras aman; terasa "terbalik" dari tema terang, tetapi konsisten dengan pola aksen.
+
 ### Status
 
 - **Skor:** tidak tersentuh oleh v7.14.1 maupun v7.14.2 (hanya fungsi pencarian dan CSS). CI mengukur ulang pada commit ini.
