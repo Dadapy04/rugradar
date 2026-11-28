@@ -5,7 +5,7 @@ export const vi: Dict = {
     'Kiểm tra độ an toàn của memecoin Solana trước khi mua — điểm an toàn 0–100 chỉ trong vài giây.',
   pageTitle: 'RugRadar — Trình Quét An Toàn Token Solana',
   fieldLabel: 'Địa Chỉ Mint Token (Solana)',
-  placeholder: 'Ví dụ: DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263',
+  placeholder: 'Ví dụ: DezXAZ8z7Pn…',
   scanButton: 'Quét Token',
   scanningButton: 'Đang quét…',
   tryExamples: 'Thử ví dụ:',

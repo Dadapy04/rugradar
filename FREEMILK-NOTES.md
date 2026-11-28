@@ -163,6 +163,33 @@ CI pada `ba533d4` (11:31 UTC) mencetak:
 
 **Belum bisa kupastikan** karena log yang terbaca hanya ekor (JSON PYUSD). Untuk memastikan, seseorang perlu menjalankan `npx tsx scripts/test-scan.ts BONK` dan membaca nilai `holdersUnavailable`, `bundleSuspected`, dan `top10SharePct` pada token itu. Kalau `bundleSuspected: true`, angka 79 memang benar menurut aturan yang sudah ada sejak v7.5/v7.6, dan README yang menulis 81 perlu diperbarui — bukan kodenya. **Aturan 4 melarang mengubah rumus, jadi tidak kuubah; ini keputusan pemilik.**
 
+---
+
+## Entri 5 — v7.14.3: perbaikan tampilan dan keterbacaan
+
+- **Tanggal/jam:** `[TTTT-MM-DD HH:MM — diisi manual]`
+- **Dasar:** pemilik meminta penilaian tampilan dan izin mengubah warna/ikon. Yang diubah hanya presentasi; tidak ada logika skor, tidak ada fitur baru.
+
+### Yang diperbaiki
+
+1. **Teks paragraf rata kiri.** `src/index.css` masih membawa `#root { text-align: center }` dari template Vite React — itu bagus untuk hero, gauge, dan tile angka, tetapi membuat setiap penjelasan pemeriksaan 2–4 baris ikut di tengah, dan paragraf rata tengah lebih lambat dibaca. Sekarang teks panjang (`.check-detail`, `.check-expl`, `.check-lost`, `.check-note`, `.sub-finding-text`, `.sub-finding-expl`, daftar top holder, catatan pasar, langkah "How RugRadar works", isi modal, dan pesan error) rata kiri; judul, badge, dan angka tetap di tengah.
+2. **Angka tidak lagi pecah.** `$22.8 K` sempat terbungkus menjadi `$22.8` lalu `K` di baris berikutnya pada tile MARKET yang sempit, sehingga terbaca seperti angka lain. `fmtUsd()` dan `fmtNum()` kini memakai non-breaking space sebelum akhiran (`K`, `rb`, `M`, `T`).
+3. **Placeholder tidak terpotong.** Sejak font input naik ke 16px (v7.14.2), contoh alamat 44 karakter terpotong di tengah. Placeholder di ketujuh bahasa dipendekkan menjadi `Example: DezXAZ8z7Pn…`.
+4. **Sisa template Vite dibuang.** Garis vertikal 1px di kedua sisi aplikasi (`#root { border-inline }`) berasal dari template, bukan desain — dihapus.
+5. **Ikon.** Favicon dan apple-touch-icon dulu memakai `logo.png` berukuran **729 KB** — terlalu berat untuk favicon. Sekarang ada `favicon.png` dan `apple-touch-icon.png` khusus (perisai dengan sapuan radar), ditautkan dari `index.html`. Logo besar di hero tetap `logo.png`.
+6. **Label poin pemeriksaan** dikecilkan ke 12px agar tidak terlempar ke baris sendiri di ponsel.
+
+### Yang sengaja TIDAK diubah
+
+- **Palet warna.** Hijau/kuning/merah pada badge dan verdict adalah sinyal semantik produk ini; menggantinya demi gaya akan melemahkan arti "Aman / Waspada / Berisiko Tinggi". Indigo tetap warna aksi. Kontras badge sudah diperbaiki di v7.13 (M16) ke WCAG AA di kedua tema.
+- **Logo hero.** Tetap `logo.png` agar sama dengan materi submission.
+- **Kartu LP vs Likuiditas** dan **chip "Recently scanned" yang kadang kosong** — sudah tercatat di entri 3/4 sebagai cacat yang diketahui, bukan bagian dari pass tampilan ini.
+
+### Hasil tes
+
+- **`npm run build`:** berhasil (build pipeline FreeMilk).
+- **Skor:** tidak tersentuh — perubahan hanya CSS, string placeholder, dan formatter tampilan.
+
 ### Status
 
 - **Skor:** tidak tersentuh oleh v7.14.1 maupun v7.14.2 (hanya fungsi pencarian dan CSS). CI mengukur ulang pada commit ini.

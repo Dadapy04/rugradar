@@ -8,7 +8,7 @@ export const zh: Dict = {
     '买入之前，先检查 Solana 迷因币的安全性——几秒钟内得到 0–100 的安全评分。',
   pageTitle: 'RugRadar — Solana 代币安全扫描器',
   fieldLabel: '代币 Mint 地址（Solana）',
-  placeholder: '例如：DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263',
+  placeholder: '例如：DezXAZ8z7Pn…',
   scanButton: '扫描代币',
   scanningButton: '扫描中…',
   tryExamples: '试试示例：',

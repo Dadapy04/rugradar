@@ -235,10 +235,13 @@ function fmtUsd(n: number | null | undefined, lang: Lang): string {
     return `$${n.toFixed(10).replace(/0+$/, '').replace(/\.$/, '')}`;
   }
   if (n > 0 && n < 1) return `$${Number(n.toPrecision(3))}`;
+  // v7.14.3 — a non-breaking space before the suffix: "$22.8 K" used to
+  // wrap as "$22.8" then "K" on the next line inside a narrow MARKET tile,
+  // which reads like a different number.
   if (n >= 1_000_000_000)
-    return `$${(n / 1_000_000_000).toFixed(2)} ${BILLION_SUFFIX[lang]}`;
-  if (n >= 1_000_000) return `$${(n / 1_000_000).toFixed(2)} ${t.million}`;
-  if (n >= 1_000) return `$${(n / 1_000).toFixed(1)} ${t.thousand}`;
+    return `$${(n / 1_000_000_000).toFixed(2)}\u00A0${BILLION_SUFFIX[lang]}`;
+  if (n >= 1_000_000) return `$${(n / 1_000_000).toFixed(2)}\u00A0${t.million}`;
+  if (n >= 1_000) return `$${(n / 1_000).toFixed(1)}\u00A0${t.thousand}`;
   // v7.14.1 — money below $1,000 must never print four decimals
   // ("$25.7200" beside "$22.8 K", "$50.0000" in the sell line): at most
   // two, with trailing zeros trimmed, so $50 reads "$50".
@@ -252,10 +255,10 @@ export function fmtNum(n: number | null | undefined, lang: Lang): string {
   // v7.12.4 — compact for big counts: a full 88-trillion supply
   // ("87,994,285,43…") clipped out of its ~175px stat cell on mobile
   // and read like 87 billion. 88.0T / 999.9M / 12.3K, exact below 10K.
-  if (n >= 1_000_000_000_000) return `${(n / 1_000_000_000_000).toFixed(1)}T`;
-  if (n >= 1_000_000_000) return `${(n / 1_000_000_000).toFixed(1)}B`;
-  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
-  if (n >= 10_000) return `${(n / 1_000).toFixed(1)}K`;
+  if (n >= 1_000_000_000_000) return `${(n / 1_000_000_000_000).toFixed(1)}\u00A0T`;
+  if (n >= 1_000_000_000) return `${(n / 1_000_000_000).toFixed(1)}\u00A0B`;
+  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}\u00A0M`;
+  if (n >= 10_000) return `${(n / 1_000).toFixed(1)}\u00A0K`;
   return n.toLocaleString(LOCALES[lang], { maximumFractionDigits: 0 });
 }
 
@@ -2410,7 +2413,7 @@ export default function App() {
         </p>
         <p>{t.footerDisclaimer}</p>
         {/* v7.10 (B9) — build label, so a bug report can be tied to a version. */}
-        <p className="version">RugRadar v7.14.2</p>
+        <p className="version">RugRadar v7.14.3</p>
       </footer>
 
       {methodOpen && (

@@ -814,10 +814,29 @@ a:focus-visible {
  * overall verdict. Must come after .check-warn (same specificity). */
 .check-mid { border-left-color: var(--faint); }
 .check-mid .check-badge { background: #475569; }
-.check-points { margin-left: auto; font-size: 13px; color: var(--muted); font-weight: 600; }
+.check-points { margin-left: auto; font-size: 12px; color: var(--muted); font-weight: 600; }
 .check-detail { margin: 8px 0 4px; font-size: 14px; line-height: 1.5; }
 .check-lost { margin: 4px 0; font-size: 13px; font-weight: 700; color: var(--amber-strong); }
 .check-expl { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+/* v7.14.3 — reading text is left-aligned. index.css keeps the Vite starter's
+ * `#root { text-align: center }`, which suits the hero, the gauge and the
+ * stat tiles but centred every 2–4 line explanation and disclaimer, and a
+ * centred paragraph is measurably slower to read. Headers, badges and
+ * numbers stay centred; only running text is flushed left. */
+.check-detail,
+.check-expl,
+.check-lost,
+.check-note,
+.sub-finding-text,
+.sub-finding-expl,
+.transfer-examples,
+.top-holders,
+.market-warn,
+.market-note,
+.how-steps li,
+.modal p,
+.modal ul,
+.error { text-align: left; }
 /* v7.14 — checks card header carrying the Sederhana / Rinci toggle. */
 .checks-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
 .checks-head h3 { margin: 0; }

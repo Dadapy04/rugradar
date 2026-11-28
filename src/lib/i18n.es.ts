@@ -8,7 +8,7 @@ export const es: Dict = {
     'Verifica la seguridad de una memecoin de Solana antes de comprar: un puntaje de seguridad de 0 a 100 en segundos.',
   pageTitle: 'RugRadar — Escáner de Seguridad de Tokens de Solana',
   fieldLabel: 'Dirección del Mint del Token (Solana)',
-  placeholder: 'Ejemplo: DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263',
+  placeholder: 'Ejemplo: DezXAZ8z7Pn…',
   scanButton: 'Escanear Token',
   scanningButton: 'Escaneando…',
   tryExamples: 'Prueba un ejemplo:',

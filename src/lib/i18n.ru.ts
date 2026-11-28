@@ -5,7 +5,7 @@ export const ru: Dict = {
     'Проверьте безопасность мемкоина Solana перед покупкой — оценка безопасности от 0 до 100 за секунды.',
   pageTitle: 'RugRadar — сканер безопасности токенов Solana',
   fieldLabel: 'Адрес минта токена (Solana)',
-  placeholder: 'Пример: DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263',
+  placeholder: 'Пример: DezXAZ8z7Pn…',
   scanButton: 'Проверить токен',
   scanningButton: 'Сканирование…',
   tryExamples: 'Попробуйте пример:',

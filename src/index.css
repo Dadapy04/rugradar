@@ -55,7 +55,9 @@
   max-width: 100%;
   margin: 0 auto;
   text-align: center;
-  border-inline: 1px solid var(--border);
+  /* v7.14.3 — the starter drew 1px vertical borders down both sides of the
+   * whole app; at desktop width they framed an app that already draws its own
+   * cards, so they read as a stray frame. */
   min-height: 100svh;
   display: flex;
   flex-direction: column;
